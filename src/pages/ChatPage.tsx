@@ -13,33 +13,28 @@ export default function ChatPage() {
       <div className="absolute left-0 top-0 h-96 w-96 rounded-full bg-violet-700/10 blur-3xl" />
       <div className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-indigo-700/10 blur-3xl" />
 
-      <div className="relative z-10 flex h-full flex-col">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+
         <ChatHeader />
 
-        <section className="flex-1 overflow-y-auto">
+        {/* Independent scroll area */}
+        <section className="min-h-0 flex-1 overflow-y-auto">
           {messages.length === 0 ? (
-            <>
-              <WelcomeScreen onSuggestionClick={sendMessage} />
-
-              <ChatInput
-                onSend={sendMessage}
-                disabled={loading}
-              />
-            </>
+            <WelcomeScreen onSuggestionClick={sendMessage} />
           ) : (
-            <>
-              <ChatWindow
-                messages={messages}
-                loading={loading}
-              />
-
-              <ChatInput
-                onSend={sendMessage}
-                disabled={loading}
-              />
-            </>
+            <ChatWindow
+              messages={messages}
+              loading={loading}
+            />
           )}
         </section>
+
+        {/* Always visible input */}
+        <ChatInput
+          onSend={sendMessage}
+          disabled={loading}
+        />
+
       </div>
     </main>
   );
